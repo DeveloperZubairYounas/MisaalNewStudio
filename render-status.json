@@ -1,0 +1,159 @@
+{
+  "channels": [
+    {
+      "handle": "@misaalstudiourdu",
+      "name": "Misaal Studio Urdu",
+      "platform": "YouTube"
+    },
+    {
+      "handle": "@misaalstudioespanol",
+      "name": "Misaal Studio Español",
+      "platform": "YouTube",
+      "warning": "Country of residence blank; blocks Partner Programme/Earn; owner-only to set."
+    },
+    {
+      "handle": "@misaalstudioeg",
+      "name": "Misaal Studio English",
+      "platform": "YouTube"
+    },
+    {
+      "language": "Urdu",
+      "name": "Misaal Studio",
+      "platform": "Facebook"
+    },
+    {
+      "language": "Urdu",
+      "name": "Misaal Studio",
+      "platform": "Instagram"
+    },
+    {
+      "handle": "@misaalstudioofficial_ar",
+      "language": "Arabic",
+      "name": "Misaal Studio Arabic",
+      "platform": "TikTok"
+    }
+  ],
+  "current_dashboard_sections_to_carry_over": [
+    "Channel selector",
+    "Chart view",
+    "Publishing calendar",
+    "Performance and views velocity (YouTube)",
+    "Monetization progress (YouTube Partner Program)",
+    "Top performing videos",
+    "Full video archive"
+  ],
+  "current_dashboard_url": "https://misaal-studio-dashboard.onrender.com/",
+  "note": "Misaal videos are created by Zubair's friend; Zubair/Muse upload and schedule. Pipeline therefore tracks received/check/titles/scheduling/live, not rendering on this machine, unless a render job is explicitly started here.",
+  "own_channels_dashboard": "Skipped for now; proposed as second dashboard after limit reset on 2026-12-26 21:05 Asia/Riyadh, reusing this design/actions.",
+  "pipeline_stages": [
+    "received",
+    "checked",
+    "titles/captions",
+    "scheduled Urdu + TikTok",
+    "scheduled English + Español",
+    "live",
+    "QC"
+  ],
+  "planned_parked": [
+    {
+      "duration": "2:51",
+      "format": "Landscape 1920x1080",
+      "note": "Scheduling not approved; nothing uploaded.",
+      "status": "held_by_zubair",
+      "title": "Building a Helicopter from a Chair"
+    }
+  ],
+  "project": "Misaal Studio",
+  "scheduled_placements_total": 48,
+  "scheduled_videos": [
+    {
+      "arabic_tiktok": "2026-12-30 20:00 Asia/Riyadh",
+      "duration": null,
+      "english_youtube": "2027-01-07 19:00 Europe/London",
+      "espanol_youtube": "2027-01-07 20:00 Europe/Madrid",
+      "title": "Amazon Overnight",
+      "urdu_facebook_instagram_youtube": "2026-12-30 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2026-12-31 20:00 Asia/Riyadh",
+      "duration": "about 2:01",
+      "english_youtube": "2027-01-08 19:00 Europe/London",
+      "espanol_youtube": "2027-01-08 20:00 Europe/Madrid",
+      "title": "Car Speed 120",
+      "urdu_facebook_instagram_youtube": "2026-12-31 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2027-01-01 20:00 Asia/Riyadh",
+      "duration": "4:02",
+      "english_youtube": "2027-01-09 19:00 Europe/London",
+      "espanol_youtube": "2027-01-09 20:00 Europe/Madrid",
+      "title": "Bridge Pier",
+      "urdu_facebook_instagram_youtube": "2027-01-01 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2027-01-02 20:00 Asia/Riyadh",
+      "duration": null,
+      "english_youtube": "2027-01-10 19:00 Europe/London",
+      "espanol_youtube": "2027-01-10 20:00 Europe/Madrid",
+      "title": "Snow Cruiser",
+      "urdu_facebook_instagram_youtube": "2027-01-02 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2027-01-03 20:00 Asia/Riyadh",
+      "duration": null,
+      "english_youtube": "2027-01-11 19:00 Europe/London",
+      "espanol_youtube": "2027-01-11 20:00 Europe/Madrid",
+      "title": "Tower Crane",
+      "urdu_facebook_instagram_youtube": "2027-01-03 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2027-01-04 20:00 Asia/Riyadh",
+      "duration": null,
+      "english_youtube": "2027-01-12 19:00 Europe/London",
+      "espanol_youtube": "2027-01-12 20:00 Europe/Madrid",
+      "title": "Why Ships Don't Sink",
+      "urdu_facebook_instagram_youtube": "2027-01-04 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2027-01-05 20:00 Asia/Riyadh",
+      "duration": null,
+      "english_youtube": "2027-01-13 19:00 Europe/London",
+      "espanol_youtube": "2027-01-13 20:00 Europe/Madrid",
+      "title": "Titanic",
+      "urdu_facebook_instagram_youtube": "2027-01-05 20:00 Asia/Karachi"
+    },
+    {
+      "arabic_tiktok": "2027-01-06 20:00 Asia/Riyadh",
+      "duration": null,
+      "english_youtube": "2027-01-14 19:00 Europe/London",
+      "espanol_youtube": "2027-01-14 20:00 Europe/Madrid",
+      "title": "Brick Building Moved",
+      "urdu_facebook_instagram_youtube": "2027-01-06 20:00 Asia/Karachi"
+    }
+  ],
+  "status": "approved_by_zubair_2026-12-25_build_misaal_only_now",
+  "updated_at": "2026-12-25T23:15:12+03:00",
+  "version": 1,
+  "warnings": [
+    "29 Dec 2026 Facebook/Instagram gap remains.",
+    "Español YouTube country of residence blank; owner-only to set.",
+    "Performance, monetization, top-video and archive numbers must be verified before display; mark unknown as not checked yet, never invent.",
+    "Six duplicate zips of already-scheduled videos were re-uploaded to Drive; do not schedule duplicates. Trashing them was proposed, not confirmed done."
+  ],
+  "pending_approved_not_scheduled": [
+    {
+      "title": "Falkirk Wheel",
+      "file_size": "1.77 GB",
+      "proposed_urdu_tiktok": "2027-01-07",
+      "proposed_english_espanol": "2027-01-15",
+      "note": "Dates approved by Zubair 25 Dec; scheduling not done yet, planned after 26 Dec allowance reset."
+    },
+    {
+      "title": "From a Narrow Road to Three Levels of Traffic",
+      "file_size": "759 MB",
+      "proposed_urdu_tiktok": "2027-01-08",
+      "proposed_english_espanol": "2027-01-16",
+      "note": "Dates approved by Zubair 25 Dec; scheduling not done yet, planned after 26 Dec allowance reset."
+    }
+  ]
+}

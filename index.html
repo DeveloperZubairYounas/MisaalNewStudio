@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misaal Studio — Live Dashboard</title>
+<style>
+:root{--bg:#0c0a08;--card:#171310;--line:#3a2d1c;--gold:#d4af37;--gold2:#f3d27a;--text:#f5efe4;--muted:#b8a98f;--ok:#7fc97f;--warn:#e8b34b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2b2110,var(--bg));color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 48px}h1{margin:0;font-size:clamp(24px,5vw,40px)}h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 16px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+button{background:#241b10;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#1d1712,var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #0008}
+.hero{border-color:var(--gold);margin-bottom:14px}.label{color:var(--gold);letter-spacing:.14em;font-size:12px;font-weight:700}
+.big{font-size:clamp(22px,4vw,34px);font-weight:800;margin:8px 0}.muted{color:var(--muted)}h2{margin:28px 0 12px;color:var(--gold2)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2a2117}.row:last-child{border:0}
+.stat{font-size:34px;font-weight:800;color:var(--gold2)} .warn{color:var(--warn)} .ok{color:var(--ok)}
+@media(prefers-color-scheme:light){:root{--bg:#faf6ec;--card:#fffdf7;--line:#e3d3ae;--text:#241b10;--muted:#6f6046}body{background:var(--bg)}.card{box-shadow:0 8px 24px #0002}button{background:#fff}}
+</style></head><body><div class="wrap">
+<h1>Misaal Studio <span>Live Dashboard</span></h1>
+<p class="sub">Scheduled videos, queue, pipeline, channels and warnings. Data comes from <b>render-status.json</b> in this same repository — update that one file and this page updates.</p>
+<div class="bar"><button id="pause">Pause</button><button id="refresh">Refresh now</button>
+<span class="pill" id="refreshed">Last refreshed: —</span><span class="pill" id="count">Next refresh in 10s</span><span class="pill" id="updated">Data updated: —</span></div>
+<div id="app">Loading…</div>
+</div>
+<script>
+let paused=false,left=10;
+const esc=s=>String(s??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){
+ try{
+  const r=await fetch('./render-status.json?t='+Date.now(),{cache:'no-store'});
+  const d=await r.json(); render(d);
+  document.getElementById('refreshed').textContent='Last refreshed: '+new Date().toLocaleTimeString();
+  document.getElementById('updated').textContent='Data updated: '+(d.updated_at||'—');
+ }catch(e){document.getElementById('app').innerHTML='<div class="card warn">Could not load render-status.json. Keep index.html and render-status.json in the same folder.</div>'}
+ left=10;
+}
+function jobCard(j,extra=''){return `<div class="card"><div class="label">${esc(j.status||extra)}</div><div class="big" style="font-size:20px">${esc(j.title)}</div>
+${j.urdu_facebook_instagram_youtube?`<div class="row"><span>Urdu FB / IG / YouTube</span><b>${esc(j.urdu_facebook_instagram_youtube)}</b></div>`:''}
+${j.arabic_tiktok?`<div class="row"><span>Arabic TikTok</span><b>${esc(j.arabic_tiktok)}</b></div>`:''}
+${j.english_youtube?`<div class="row"><span>English YouTube</span><b>${esc(j.english_youtube)}</b></div>`:''}
+${j.espanol_youtube?`<div class="row"><span>Español YouTube</span><b>${esc(j.espanol_youtube)}</b></div>`:''}
+${j.proposed_urdu_tiktok?`<div class="row"><span>Urdu + TikTok</span><b>${esc(j.proposed_urdu_tiktok)}</b></div>`:''}
+${j.proposed_english_espanol?`<div class="row"><span>English + Español</span><b>${esc(j.proposed_english_espanol)}</b></div>`:''}
+${j.duration?`<div class="row"><span>Duration</span><b>${esc(j.duration)}</b></div>`:''}
+${j.file_size||j.fileSize?`<div class="row"><span>File size</span><b>${esc(j.file_size||j.fileSize)}</b></div>`:''}
+${j.note?`<p class="muted">${esc(j.note)}</p>`:''}</div>`}
+function render(d){
+ const sched=d.scheduled_videos||[],pend=d.pending_approved_not_scheduled||[],park=d.planned_parked||[],ch=d.channels||[],warn=d.warnings||[];
+ const next=sched[0]; const m=d.machine_health_snapshot||d.machine||{};
+ document.getElementById('app').innerHTML=`
+ ${next?`<div class="card hero"><div class="label">NEXT TO GO LIVE</div><div class="big">${esc(next.title)}</div>
+ <div class="row"><span>Urdu Facebook / Instagram / YouTube</span><b>${esc(next.urdu_facebook_instagram_youtube)}</b></div>
+ <div class="row"><span>Arabic TikTok</span><b>${esc(next.arabic_tiktok)}</b></div>
+ <div class="row"><span>English YouTube</span><b>${esc(next.english_youtube)}</b></div>
+ <div class="row"><span>Español YouTube</span><b>${esc(next.espanol_youtube)}</b></div></div>`:''}
+ <div class="grid">
+  <div class="card"><div class="stat">${sched.length}</div><div class="muted">Scheduled videos</div></div>
+  <div class="card"><div class="stat">${d.scheduled_placements_total||sched.length*6}</div><div class="muted">Scheduled placements</div></div>
+  <div class="card"><div class="stat">${pend.length}</div><div class="muted">Approved, awaiting scheduling</div></div>
+  <div class="card"><div class="stat">${park.length}</div><div class="muted">Planned / parked</div></div>
+ </div>
+ <h2>Scheduled queue</h2><div class="grid">${sched.map(j=>jobCard(j,'scheduled')).join('')||'<div class="card muted">None</div>'}</div>
+ <h2>Approved — awaiting scheduling</h2><div class="grid">${pend.map(j=>jobCard(j,'pending')).join('')||'<div class="card muted">None</div>'}</div>
+ <h2>Planned / parked</h2><div class="grid">${park.map(j=>jobCard(j,'parked')).join('')||'<div class="card muted">None</div>'}</div>
+ <h2>Channels</h2><div class="grid">${ch.map(c=>`<div class="card"><div class="label">${esc(c.platform)}</div><div class="big" style="font-size:19px">${esc(c.name)}</div><p class="muted">${esc(c.handle||'')} ${esc(c.language||'')}</p>${c.warning?`<p class="warn">${esc(c.warning)}</p>`:''}<p class="muted">Performance / monetisation: not checked yet</p></div>`).join('')}</div>
+ <h2>Warnings</h2><div class="card">${warn.map(w=>`<div class="row"><span class="warn">⚠</span><span>${esc(typeof w==='string'?w:w.text)}</span></div>`).join('')||'<span class="ok">No warnings</span>'}</div>
+ <h2>Machine health</h2><div class="card">
+  <div class="row"><span>Checked</span><b>${esc(m.checked_at||m.checkedAt)}</b></div>
+  <div class="row"><span>RAM</span><b>${esc(m.ram_used||((m.ramUsedGb||'—')+' GB'))} / ${esc(m.ram_total||((m.ramTotalGb||'—')+' GB'))}</b></div>
+  <div class="row"><span>Disk free</span><b>${esc(m.disk_free||((m.diskFreeGb||'—')+' GB'))}</b></div>
+  <div class="row"><span>Render speed</span><b>${esc(m.render_speed_seconds_per_frame||m.renderSpeed||'Not measured — no render running')}</b></div>
+ </div>
+ <p class="muted" style="margin-top:24px">Progress and numbers only change when verified and written into render-status.json. Nothing here publishes videos.</p>`;
+}
+document.getElementById('refresh').onclick=load;
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
+setInterval(()=>{if(paused)return;left--;document.getElementById('count').textContent='Next refresh in '+left+'s';if(left<=0)load()},1000);
+load();
+</script></body></html>
